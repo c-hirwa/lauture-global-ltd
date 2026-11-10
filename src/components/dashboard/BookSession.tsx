@@ -21,9 +21,7 @@ const BookSession = ({ client }: Props) => {
       </p>
       <CalBooking
         calLink={cal.link}
-        eventType={cal.eventType}
-        packageId={client.package_id ?? undefined}
-        packageTitle={client.package_title ?? undefined}
+        prefill={{ name: client.full_name, email: client.email }}
         theme="light"
       />
     </div>

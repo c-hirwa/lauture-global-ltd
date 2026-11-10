@@ -70,6 +70,21 @@ Templates live in `server/email.ts`; every attempt is logged in **Admin → Noti
    - table `documents`, event **Insert**
 4. **Test:** submit the intake form with your own email, then check your inbox and Admin → Notifications.
 
+## Bookings (Cal.com webhook)
+
+Bookings are written to `public.bookings` by `/api/cal-webhook`, not by the browser.
+
+1. Vercel: set `CAL_WEBHOOK_SECRET` to a long random string and redeploy.
+2. Cal.com → Settings → Developer → Webhooks → New: URL `https://www.lautureglobal.com/api/cal-webhook`, the same secret, events **Booking created**, **rescheduled** and **cancelled**.
+3. Make a test booking and check Admin → Bookings.
+
+## Forms and private files
+
+- The contact form posts to `/api/contact` and the package intake to `/api/intake`; both validate on the server and ignore bots that fill the hidden field. (`npm run dev` doesn't run `/api`; use `vercel dev` to test them locally.)
+- Client documents live in a private storage bucket and are downloaded through one-minute signed links.
+- Apply `20261110100000_private_documents_server_side_writes.sql` only after this version is deployed and the Cal.com webhook works: it removes the browser's direct write access.
+- In Supabase → Authentication → URL Configuration, add `https://www.lautureglobal.com/reset-password` to the redirect URLs so password-reset emails work.
+
 ## Supabase Setup
 
 Run all migrations in `supabase/migrations/` against your Supabase project. New sign-ups are always created as `client`; promote staff to admin by hand (and again after applying `20261105120000_fix_admin_escalation_and_transactions_rls.sql`, which demotes all existing admins):

@@ -28,6 +28,7 @@ import { toast } from "sonner";
 import logo from "@/assets/logo-lauture.webp";
 import { JOURNEY_STAGES as STAGES, prettyStatus, formatCurrency, formatDate } from "@/lib/constants";
 import { CONTACT } from "@/lib/contact";
+import { downloadDocument } from "@/lib/documents";
 import BookSession from "@/components/dashboard/BookSession";
 import NoIntakeState from "@/components/dashboard/NoIntakeState";
 import type { BookingRecord, ClientRecord, PaymentRecord } from "@/hooks/useClientData";
@@ -281,10 +282,13 @@ const Dashboard = () => {
                             <span>{new Date(d.created_at).toLocaleDateString()}</span>
                           </div>
                         </div>
-                        <Button variant="outline" size="sm" asChild className="self-start sm:self-center">
-                          <a href={d.file_url} target="_blank" rel="noreferrer" download>
-                            <Download size={14} /> Download
-                          </a>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="self-start sm:self-center"
+                          onClick={() => openDocument(d.file_url)}
+                        >
+                          <Download size={14} /> Download
                         </Button>
                       </div>
                     ))
@@ -319,6 +323,11 @@ const Dashboard = () => {
     </div>
   );
 };
+
+const openDocument = (fileUrl: string) =>
+  downloadDocument(fileUrl).catch((err) =>
+    toast.error(err instanceof Error ? err.message : "This document couldn't be opened."),
+  );
 
 const upcomingSessions = (bs: BookingRecord[]) =>
   bs

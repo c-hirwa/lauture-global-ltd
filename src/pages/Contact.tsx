@@ -156,7 +156,6 @@ const Contact = () => {
             </div>
             <CalBooking
               calLink="lauture-global/free-30-minute-discovery-call"
-              eventType="free-30-minute-discovery-call"
               theme="light"
             />
           </div>

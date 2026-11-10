@@ -23,7 +23,7 @@ export const PACKAGE_PRICES: Record<string, number> = {
 };
 
 export const PACKAGE_NAMES: Record<string, string> = {
-  basic: "Basic Relocation Guidance",
+  basic: "Basic Guidance",
   comprehensive: "Comprehensive Strategy & Assistance",
   premium: "Full Premium Service",
 };

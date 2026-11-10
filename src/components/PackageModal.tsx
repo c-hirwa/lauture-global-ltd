@@ -57,6 +57,8 @@ const initialForm = {
   purpose: "",
   lifestyle: "",
   timeline: "",
+  // Honeypot: stays empty for people; bots that fill it are ignored by the server.
+  website: "",
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -98,24 +100,16 @@ const PackageModal = ({ pkg, open, onOpenChange }: Props) => {
 
   const saveIntake = async () => {
     if (intakeSaved) return;
-    // Loaded on demand so the Services page doesn't download the Supabase client up front.
-    const { supabase } = await import("@/lib/supabase");
-    const { error } = await supabase.from("clients").insert({
-      full_name: form.fullName.trim(),
-      email: form.email.trim(),
-      phone: form.phone.trim() || null,
-      country_from: form.country.trim() || null,
-      travelers: form.travelers || null,
-      children_count:
-        form.travelers === "Family" && form.childrenCount ? parseInt(form.childrenCount, 10) || null : null,
-      purpose: form.purpose || null,
-      lifestyle: form.lifestyle || null,
-      timeline: form.timeline || null,
-      package_id: pkg.id,
-      package_title: pkg.title,
-      package_price: pkg.price,
+    // Saved by the server (validated there); the browser has no direct database access.
+    const response = await fetch("/api/intake", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...form, packageId: pkg.id }),
     });
-    if (error) throw new Error("We couldn't save your details. Please try again.");
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}));
+      throw new Error(data.error || "We couldn't save your details. Please try again.");
+    }
     setIntakeSaved(true);
   };
 
@@ -308,6 +302,19 @@ const PackageModal = ({ pkg, open, onOpenChange }: Props) => {
                     value={form.country}
                     onChange={(v) => update({ country: v })}
                   />
+                  {/* Honeypot: hidden from people, filled in by bots. */}
+                  <div className="hidden" aria-hidden="true">
+                    <label>
+                      Website
+                      <input
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={form.website}
+                        onChange={(e) => update({ website: e.target.value })}
+                      />
+                    </label>
+                  </div>
                   <div className="flex justify-between pt-4">
                     <Button type="button" variant="outline-light" onClick={() => setStep("details")}>
                       <ArrowLeft size={16} /> Back

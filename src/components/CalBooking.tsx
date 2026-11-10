@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { CheckCircle2, Loader2 } from "lucide-react";
-import { toast } from "sonner";
 
 /** Cal.com public origin (booking pages). Override with VITE_CAL_ORIGIN for EU etc. */
 export const CAL_ORIGIN = import.meta.env.VITE_CAL_ORIGIN ?? "https://cal.com";
@@ -11,15 +10,14 @@ export const CAL_EMBED_JS_URL =
 
 interface Props {
   calLink: string;
-  packageId?: string;
-  packageTitle?: string;
-  eventType?: string;
   theme?: "light" | "dark";
+  /** Prefill for signed-in clients, so the booking is made under their portal email. */
+  prefill?: { name?: string; email?: string };
 }
 
 /**
- * Embeds a Cal.com booking widget and persists successful bookings
- * to the Supabase `bookings` table.
+ * Embeds a Cal.com booking widget. Bookings are saved to the `bookings` table by the
+ * Cal.com webhook (api/cal-webhook.ts), not by the browser.
  */
 export const normalizeCalLink = (link: string) => {
   if (!link) return "";
@@ -37,7 +35,7 @@ export const normalizeCalLink = (link: string) => {
 
 const calBookingUrl = (slug: string) => `${CAL_ORIGIN}/${slug}`;
 
-const CalBooking = ({ calLink, packageId, packageTitle, eventType, theme = "dark" }: Props) => {
+const CalBooking = ({ calLink, theme = "dark", prefill }: Props) => {
   const [confirmed, setConfirmed] = useState<null | { name?: string; email?: string; start?: string }>(null);
   const [isLoaded, setIsLoaded] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -64,37 +62,14 @@ const CalBooking = ({ calLink, packageId, packageTitle, eventType, theme = "dark
 
         cal("on", {
           action: "bookingSuccessful",
-          callback: async (e: { detail?: { data?: Record<string, unknown> } }) => {
+          callback: (e: { detail?: { data?: Record<string, unknown> } }) => {
             const data = e?.detail?.data ?? {};
             const booking = (data.booking as Record<string, unknown>) ?? {};
             const attendees = booking.attendees as Array<Record<string, string>> | undefined;
             const attendee = attendees?.[0] ?? {};
-            const eventTypeObj = booking.eventType as { slug?: string } | undefined;
             const name = attendee.name || (data.name as string);
             const email = attendee.email || (data.email as string);
             const start = (booking.startTime as string) || (data.date as string);
-            const end = booking.endTime as string | undefined;
-
-            try {
-              // Loaded only after a booking is made, so pages with the widget stay light.
-              const { supabase } = await import("@/lib/supabase");
-              const { error } = await supabase.from("bookings").insert({
-                booking_uid: (booking.uid as string) || null,
-                event_type: eventType || eventTypeObj?.slug || normalizedLink,
-                package_id: packageId || null,
-                package_title: packageTitle || null,
-                attendee_name: name || null,
-                attendee_email: email || null,
-                start_time: start || null,
-                end_time: end || null,
-                status: (booking.status as string) || "confirmed",
-                raw: data as import("@/integrations/supabase/types").Json,
-              });
-              if (error) throw error;
-            } catch {
-              toast.error("Booking made but not saved. We'll follow up by email.");
-            }
-
             setConfirmed({ name, email, start });
           },
         });
@@ -108,7 +83,7 @@ const CalBooking = ({ calLink, packageId, packageTitle, eventType, theme = "dark
     return () => {
       cancelled = true;
     };
-  }, [normalizedLink, packageId, packageTitle, eventType, theme, embedNamespace]);
+  }, [normalizedLink, theme, embedNamespace]);
 
   if (confirmed) {
     return (
@@ -157,7 +132,12 @@ const CalBooking = ({ calLink, packageId, packageTitle, eventType, theme = "dark
         calOrigin={CAL_ORIGIN}
         embedJsUrl={CAL_EMBED_JS_URL}
         style={{ width: "100%", height: "600px", overflow: "scroll", display: isLoaded ? "block" : "none" }}
-        config={{ theme, layout: "month_view" }}
+        config={{
+          theme,
+          layout: "month_view",
+          ...(prefill?.name ? { name: prefill.name } : {}),
+          ...(prefill?.email ? { email: prefill.email } : {}),
+        }}
       />
     </div>
   );

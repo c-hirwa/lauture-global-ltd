@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/lib/supabase";
 import { toast } from "sonner";
 import StatusBadge from "@/components/StatusBadge";
+import { DOCUMENTS_BUCKET, downloadDocument } from "@/lib/documents";
 import {
   JOURNEY_STAGES,
   PAYMENT_STATUSES,
@@ -176,17 +177,17 @@ const AdminClientDetail = () => {
       const ext = docFile.name.split(".").pop();
       const path = `${client.id}/${Date.now()}.${ext}`;
       const { error: uploadError } = await supabase.storage
-        .from("client-documents")
+        .from(DOCUMENTS_BUCKET)
         .upload(path, docFile, { upsert: false });
       if (uploadError) throw uploadError;
 
-      const { data: urlData } = supabase.storage.from("client-documents").getPublicUrl(path);
+      // Store the storage path, not a public URL: files are private and opened via signed links.
       const { error: insertError } = await supabase.from("documents").insert({
         client_email: client.email,
         title: docTitle.trim(),
         description: docDescription.trim() || null,
         category: docCategory.trim() || null,
-        file_url: urlData.publicUrl,
+        file_url: path,
       });
       if (insertError) throw insertError;
 
@@ -392,14 +393,17 @@ const AdminClientDetail = () => {
                       <p className="font-medium text-foreground">{d.title}</p>
                       <p className="text-xs text-muted-foreground">{formatDate(d.created_at)}</p>
                     </div>
-                    <a
-                      href={d.file_url}
-                      target="_blank"
-                      rel="noreferrer"
+                    <button
+                      type="button"
+                      onClick={() =>
+                        downloadDocument(d.file_url).catch((err) =>
+                          toast.error(err instanceof Error ? err.message : "This document couldn't be opened."),
+                        )
+                      }
                       className="text-accent text-xs font-semibold hover:underline"
                     >
-                      View
-                    </a>
+                      Download
+                    </button>
                   </li>
                 ))}
               </ul>
