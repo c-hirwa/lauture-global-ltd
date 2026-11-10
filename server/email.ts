@@ -228,6 +228,45 @@ export function documentSharedClient(d: SharedDocument, clientName?: string | nu
   };
 }
 
+export type ContactMessage = { name: string; email: string; subject: string; message: string };
+
+export function contactMessageTeam(m: ContactMessage): EmailContent {
+  return {
+    subject: `Website message: ${m.subject}`,
+    html: layout({
+      preheader: `${m.name} sent a message from the contact form.`,
+      heading: "New message from the website",
+      body: `${details(row("From", m.name) + row("Email", m.email) + row("Subject", m.subject))}
+<div style="margin-top:12px;padding:14px 16px;background:#F8F9FC;border-radius:8px;white-space:pre-wrap">${escapeHtml(m.message)}</div>
+<br>Reply to this email to answer ${escapeHtml(firstName(m.name))} directly.`,
+    }),
+    text: textBlock([
+      "New message from the website contact form",
+      `From: ${m.name} <${m.email}>`,
+      `Subject: ${m.subject}`,
+      "",
+      m.message,
+    ]),
+  };
+}
+
+export function contactReceivedVisitor(m: ContactMessage): EmailContent {
+  return {
+    subject: "We've received your message — Lauture Global",
+    html: layout({
+      preheader: "Thanks for getting in touch. We'll reply soon.",
+      heading: `Thank you, ${firstName(m.name)}!`,
+      body: `We've received your message about <strong>${escapeHtml(m.subject)}</strong> and will reply within one business day.<br><br>If it's urgent, message us on WhatsApp at ${BRAND.phone}.`,
+      cta: { label: "Chat on WhatsApp", url: BRAND.whatsapp },
+    }),
+    text: textBlock([
+      `Thank you, ${firstName(m.name)}!`,
+      `We've received your message about "${m.subject}" and will reply within one business day.`,
+      `If it's urgent, message us on WhatsApp at ${BRAND.phone}.`,
+    ]),
+  };
+}
+
 // ---------- Sending ----------
 
 export const teamInbox = () => process.env.TEAM_NOTIFY_EMAIL || BRAND.email;
@@ -241,20 +280,30 @@ export type SendResult = "sent" | "failed" | "skipped" | "duplicate";
  */
 export async function sendEmail(
   supabase: SupabaseClient,
-  opts: { to: string; content: EmailContent; relatedClientId?: string | null },
+  opts: {
+    to: string;
+    content: EmailContent;
+    relatedClientId?: string | null;
+    /** Reply-To override, e.g. the visitor's address on contact-form messages. */
+    replyTo?: string;
+    /** Set false for messages that may legitimately repeat (contact form). Default true. */
+    dedupe?: boolean;
+  },
 ): Promise<SendResult> {
-  const { to, content, relatedClientId = null } = opts;
+  const { to, content, relatedClientId = null, replyTo, dedupe = true } = opts;
 
-  let dupQuery = supabase
-    .from("notifications")
-    .select("id")
-    .eq("recipient_email", to)
-    .eq("subject", content.subject)
-    .eq("status", "sent")
-    .limit(1);
-  dupQuery = relatedClientId ? dupQuery.eq("related_client_id", relatedClientId) : dupQuery.is("related_client_id", null);
-  const { data: dup } = await dupQuery;
-  if (dup?.length) return "duplicate";
+  if (dedupe) {
+    let dupQuery = supabase
+      .from("notifications")
+      .select("id")
+      .eq("recipient_email", to)
+      .eq("subject", content.subject)
+      .eq("status", "sent")
+      .limit(1);
+    dupQuery = relatedClientId ? dupQuery.eq("related_client_id", relatedClientId) : dupQuery.is("related_client_id", null);
+    const { data: dup } = await dupQuery;
+    if (dup?.length) return "duplicate";
+  }
 
   const apiKey = process.env.RESEND_API_KEY;
   let status: SendResult = "skipped";
@@ -262,7 +311,7 @@ export async function sendEmail(
     try {
       const { error } = await new Resend(apiKey).emails.send({
         from: process.env.RESEND_FROM || "Lauture Global <onboarding@resend.dev>",
-        replyTo: process.env.RESEND_REPLY_TO || BRAND.email,
+        replyTo: replyTo || process.env.RESEND_REPLY_TO || BRAND.email,
         to: [to],
         subject: content.subject,
         html: content.html,

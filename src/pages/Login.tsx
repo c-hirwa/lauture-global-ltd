@@ -121,7 +121,7 @@ const Login = () => {
                   <Input
                     type="password"
                     required
-                    minLength={6}
+                    minLength={mode === "signup" ? 8 : undefined}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     className="bg-primary-foreground/5 border-primary-foreground/15 text-primary-foreground"

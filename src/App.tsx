@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Analytics } from "@vercel/analytics/react";
 import ScrollToTop from "./components/ScrollToTop";
 import RouteMeta from "./components/RouteMeta";
+import ErrorBoundary from "./components/ErrorBoundary";
 import Index from "./pages/Index.tsx";
 
 // Auth (and with it the Supabase client) is only loaded for portal/admin routes.
@@ -20,6 +21,7 @@ const Founders = lazy(() => import("./pages/Founders.tsx"));
 const Contact = lazy(() => import("./pages/Contact.tsx"));
 const Partners = lazy(() => import("./pages/Partners.tsx"));
 const Login = lazy(() => import("./pages/Login.tsx"));
+const ResetPassword = lazy(() => import("./pages/ResetPassword.tsx"));
 const Dashboard = lazy(() => import("./pages/Dashboard.tsx"));
 // Stripe disabled: /success was the Stripe checkout return page.
 // const Success = lazy(() => import("./pages/Success.tsx"));
@@ -53,6 +55,7 @@ const App = () => (
         <RouteMeta />
         {/* Vercel Web Analytics: page views per route (enable Analytics in the Vercel project too). */}
         <Analytics />
+        <ErrorBoundary>
         <Suspense fallback={<PageFallback />}>
           <Routes>
             <Route path="/" element={<Index />} />
@@ -68,6 +71,7 @@ const App = () => (
 
             <Route element={<AuthShell />}>
               <Route path="/login" element={<Login />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
               <Route
                 path="/dashboard"
                 element={
@@ -90,6 +94,7 @@ const App = () => (
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
+        </ErrorBoundary>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

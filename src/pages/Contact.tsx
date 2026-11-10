@@ -2,20 +2,47 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { MapPin, Mail, Phone, Send } from "lucide-react";
+import { Label } from "@/components/ui/label";
+import { MapPin, Mail, Phone, Send, CheckCircle2, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { CONTACT } from "@/lib/contact";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CalBooking from "@/components/CalBooking";
 
+const emptyForm = { name: "", email: "", subject: "", message: "", website: "" };
+
 const Contact = () => {
   const { toast } = useToast();
-  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+  const [form, setForm] = useState(emptyForm);
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({ title: "Message Sent!", description: "We'll get back to you within 24 hours." });
-    setForm({ name: "", email: "", subject: "", message: "" });
+    setSending(true);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "We couldn't send your message.");
+      setSent(true);
+      setForm(emptyForm);
+    } catch (err) {
+      toast({
+        variant: "destructive",
+        title: "Message not sent",
+        description:
+          err instanceof Error && err.message !== "Failed to fetch"
+            ? err.message
+            : `Please try again, or reach us on WhatsApp at ${CONTACT.phoneDisplay}.`,
+      });
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -45,11 +72,11 @@ const Contact = () => {
                   </li>
                   <li className="flex items-start gap-3">
                     <Mail size={18} className="text-accent mt-0.5 shrink-0" />
-                    <span className="text-muted-foreground">info@lautureglobal.com</span>
+                    <a href={`mailto:${CONTACT.email}`} className="text-muted-foreground hover:text-accent">{CONTACT.email}</a>
                   </li>
                   <li className="flex items-start gap-3">
                     <Phone size={18} className="text-accent mt-0.5 shrink-0" />
-                    <span className="text-muted-foreground">+250 792 866 210</span>
+                    <a href={CONTACT.phoneHref} className="text-muted-foreground hover:text-accent">{CONTACT.phoneDisplay}</a>
                   </li>
                 </ul>
               </div>
@@ -61,17 +88,56 @@ const Contact = () => {
             </div>
 
             {/* Form */}
-            <form onSubmit={handleSubmit} className="md:col-span-3 space-y-5">
-              <div className="grid sm:grid-cols-2 gap-4">
-                <Input placeholder="Your Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
-                <Input type="email" placeholder="Email Address" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
+            {sent ? (
+              <div className="md:col-span-3 rounded-2xl border border-accent/40 bg-accent/5 p-8 text-center self-start" role="status">
+                <CheckCircle2 className="mx-auto text-accent mb-3" size={40} />
+                <h3 className="font-heading text-xl font-bold mb-2">Message received</h3>
+                <p className="text-muted-foreground text-sm mb-6">
+                  Thank you. We'll reply by email within one business day. For anything urgent, message us on WhatsApp.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                  <Button variant="gold" asChild>
+                    <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+                  </Button>
+                  <Button variant="outline" onClick={() => setSent(false)}>Send another message</Button>
+                </div>
               </div>
-              <Input placeholder="Subject" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} required />
-              <Textarea placeholder="Your Message" rows={6} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} required />
-              <Button variant="gold" size="lg" type="submit">
-                Send Message <Send size={16} />
-              </Button>
-            </form>
+            ) : (
+              <form onSubmit={handleSubmit} className="md:col-span-3 space-y-5">
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <Label htmlFor="contact-name" className="mb-1.5 block">Your name</Label>
+                    <Input id="contact-name" autoComplete="name" minLength={2} maxLength={120} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
+                  </div>
+                  <div>
+                    <Label htmlFor="contact-email" className="mb-1.5 block">Email address</Label>
+                    <Input id="contact-email" type="email" autoComplete="email" maxLength={254} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
+                  </div>
+                </div>
+                <div>
+                  <Label htmlFor="contact-subject" className="mb-1.5 block">Subject</Label>
+                  <Input id="contact-subject" maxLength={150} value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} required />
+                </div>
+                <div>
+                  <Label htmlFor="contact-message" className="mb-1.5 block">Your message</Label>
+                  <Textarea id="contact-message" rows={6} minLength={10} maxLength={4000} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} required />
+                </div>
+                {/* Honeypot: hidden from people, filled in by bots. */}
+                <div className="hidden" aria-hidden="true">
+                  <label>
+                    Website
+                    <input type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} />
+                  </label>
+                </div>
+                <Button variant="gold" size="lg" type="submit" disabled={sending}>
+                  {sending ? (
+                    <>Sending… <Loader2 size={16} className="animate-spin" /></>
+                  ) : (
+                    <>Send Message <Send size={16} /></>
+                  )}
+                </Button>
+              </form>
+            )}
           </div>
         </section>
 
