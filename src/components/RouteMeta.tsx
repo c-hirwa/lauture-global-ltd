@@ -44,6 +44,18 @@ const PAGES: Record<string, PageMeta> = {
     description:
       "Talk to Lauture Global in Kigali by WhatsApp, phone or email, or book a consultation about exploring, relocating to or investing in Rwanda.",
   },
+  "/privacy": {
+    title: "Privacy Policy | Lauture Global LTD",
+    description: "What personal information Lauture Global collects, how it is used and stored, and your rights.",
+  },
+  "/terms": {
+    title: "Terms of Service | Lauture Global LTD",
+    description: "The terms that apply when you use lautureglobal.com or buy a Lauture Global service package.",
+  },
+  "/refunds": {
+    title: "Refund & Cancellation Policy | Lauture Global LTD",
+    description: "How to cancel a Lauture Global package and how refund requests are handled.",
+  },
 };
 
 // Signed-in and transactional pages shouldn't appear in search results.

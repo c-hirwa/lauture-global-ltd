@@ -424,6 +424,13 @@ const PackageModal = ({ pkg, open, onOpenChange }: Props) => {
                       <Lock size={13} className="text-accent" /> Secured by Pesapal
                     </span>
                   </div>
+                  <p className="mt-3 text-center text-xs text-primary-foreground/50">
+                    By paying you agree to our{" "}
+                    <a href="/terms" target="_blank" rel="noopener" className="underline hover:text-accent">Terms</a>,{" "}
+                    <a href="/refunds" target="_blank" rel="noopener" className="underline hover:text-accent">Refund Policy</a>{" "}
+                    and{" "}
+                    <a href="/privacy" target="_blank" rel="noopener" className="underline hover:text-accent">Privacy Policy</a>.
+                  </p>
 
                   <div className="mt-6 rounded-xl border border-primary-foreground/10 p-4">
                     <p className="text-xs font-semibold uppercase tracking-widest text-accent mb-3">What happens next</p>

@@ -42,30 +42,7 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZG8WP140N"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-7ZG8WP140N');
-</script>
-<script>
-	window.$zoho = window.$zoho || {};
-	$zoho.salesiq = $zoho.salesiq || {
-		ready: function(){
-			// On phones the "Hey there!" teaser covers page buttons; keep just the chat icon.
-			try {
-				if (window.matchMedia("(max-width: 767px)").matches) {
-					$zoho.salesiq.floatbutton.coin.hidetooltip();
-				}
-			} catch (e) {}
-		}
-	}
-</script>
-<script id = "zsiqscript" src = "https://salesiq.zoho.com/widget?wc=siq4360dc5157889bb0c90d101bcda0593b3145837f0f9ba67812c7467fd26c43f5" defer >
-</script>
+    <!-- Google Analytics and Zoho live chat load only after cookie consent: src/lib/consent.ts -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

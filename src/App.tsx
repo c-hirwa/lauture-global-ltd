@@ -8,6 +8,7 @@ import { Analytics } from "@vercel/analytics/react";
 import ScrollToTop from "./components/ScrollToTop";
 import RouteMeta from "./components/RouteMeta";
 import ErrorBoundary from "./components/ErrorBoundary";
+import ConsentBanner from "./components/ConsentBanner";
 import Index from "./pages/Index.tsx";
 
 // Auth (and with it the Supabase client) is only loaded for portal/admin routes.
@@ -20,6 +21,7 @@ const Resources = lazy(() => import("./pages/Resources.tsx"));
 const Founders = lazy(() => import("./pages/Founders.tsx"));
 const Contact = lazy(() => import("./pages/Contact.tsx"));
 const Partners = lazy(() => import("./pages/Partners.tsx"));
+const Legal = lazy(() => import("./pages/Legal.tsx"));
 const Login = lazy(() => import("./pages/Login.tsx"));
 const ResetPassword = lazy(() => import("./pages/ResetPassword.tsx"));
 const Dashboard = lazy(() => import("./pages/Dashboard.tsx"));
@@ -65,6 +67,9 @@ const App = () => (
             <Route path="/partners" element={<Partners />} />
             <Route path="/founders" element={<Founders />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/privacy" element={<Legal doc="privacy" />} />
+            <Route path="/terms" element={<Legal doc="terms" />} />
+            <Route path="/refunds" element={<Legal doc="refunds" />} />
             {/* Stripe disabled: <Route path="/success" element={<Success />} /> */}
             <Route path="/payment-success" element={<PaymentSuccess />} />
             <Route path="/payment-failed" element={<PaymentFailed />} />
@@ -95,6 +100,7 @@ const App = () => (
           </Routes>
         </Suspense>
         </ErrorBoundary>
+        <ConsentBanner />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

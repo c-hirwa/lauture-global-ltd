@@ -3,6 +3,7 @@ import { Mail, Phone, MapPin, Facebook, Instagram, MessageCircle } from "lucide-
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo-lauture.webp";
 import { CONTACT } from "@/lib/contact";
+import { openConsentBanner } from "@/lib/consent";
 
 const services = [
   "Basic Guidance",
@@ -133,8 +134,15 @@ const Footer = () => (
     <div className="border-t border-primary-foreground/10">
       {/* Extra right/bottom padding keeps the floating chat button off this text. */}
       <div className="container py-5 pb-24 md:pb-5 md:pr-28 flex flex-col md:flex-row justify-between items-center gap-2 text-xs text-primary-foreground/50">
-        <p>© {new Date().getFullYear()} Lauture Global LTD. All rights reserved.</p>
-        <p>Kigali, Rwanda</p>
+        <p>© {new Date().getFullYear()} Lauture Global LTD · Kigali, Rwanda</p>
+        <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-5 gap-y-1">
+          <Link to="/privacy" className="hover:text-accent">Privacy</Link>
+          <Link to="/terms" className="hover:text-accent">Terms</Link>
+          <Link to="/refunds" className="hover:text-accent">Refunds</Link>
+          <button type="button" onClick={openConsentBanner} className="hover:text-accent">
+            Cookie settings
+          </button>
+        </nav>
       </div>
     </div>
   </footer>
