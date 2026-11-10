@@ -25,8 +25,6 @@ const Legal = lazy(() => import("./pages/Legal.tsx"));
 const Login = lazy(() => import("./pages/Login.tsx"));
 const ResetPassword = lazy(() => import("./pages/ResetPassword.tsx"));
 const Dashboard = lazy(() => import("./pages/Dashboard.tsx"));
-// Stripe disabled: /success was the Stripe checkout return page.
-// const Success = lazy(() => import("./pages/Success.tsx"));
 const PaymentSuccess = lazy(() => import("./pages/PaymentSuccess.tsx"));
 const PaymentFailed = lazy(() => import("./pages/PaymentFailed.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
@@ -70,7 +68,6 @@ const App = () => (
             <Route path="/privacy" element={<Legal doc="privacy" />} />
             <Route path="/terms" element={<Legal doc="terms" />} />
             <Route path="/refunds" element={<Legal doc="refunds" />} />
-            {/* Stripe disabled: <Route path="/success" element={<Success />} /> */}
             <Route path="/payment-success" element={<PaymentSuccess />} />
             <Route path="/payment-failed" element={<PaymentFailed />} />
 

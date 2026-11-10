@@ -13,11 +13,13 @@ GRANT ALL ON public.profiles TO service_role;
 
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Users can view their own profile" ON public.profiles;
 CREATE POLICY "Users can view their own profile"
   ON public.profiles FOR SELECT
   TO authenticated
   USING (id = auth.uid());
 
+DROP POLICY IF EXISTS "Admins can view all profiles" ON public.profiles;
 CREATE POLICY "Admins can view all profiles"
   ON public.profiles FOR SELECT
   TO authenticated
@@ -89,11 +91,13 @@ AS $$
 $$;
 
 -- Admin policies: clients
+DROP POLICY IF EXISTS "Admins can view all clients" ON public.clients;
 CREATE POLICY "Admins can view all clients"
   ON public.clients FOR SELECT
   TO authenticated
   USING (public.is_admin());
 
+DROP POLICY IF EXISTS "Admins can update clients" ON public.clients;
 CREATE POLICY "Admins can update clients"
   ON public.clients FOR UPDATE
   TO authenticated
@@ -101,11 +105,13 @@ CREATE POLICY "Admins can update clients"
   WITH CHECK (public.is_admin());
 
 -- Admin policies: bookings
+DROP POLICY IF EXISTS "Admins can view all bookings" ON public.bookings;
 CREATE POLICY "Admins can view all bookings"
   ON public.bookings FOR SELECT
   TO authenticated
   USING (public.is_admin());
 
+DROP POLICY IF EXISTS "Admins can update bookings" ON public.bookings;
 CREATE POLICY "Admins can update bookings"
   ON public.bookings FOR UPDATE
   TO authenticated
@@ -113,6 +119,7 @@ CREATE POLICY "Admins can update bookings"
   WITH CHECK (public.is_admin());
 
 -- Admin policies: documents
+DROP POLICY IF EXISTS "Admins can manage all documents" ON public.documents;
 CREATE POLICY "Admins can manage all documents"
   ON public.documents FOR ALL
   TO authenticated
@@ -120,11 +127,13 @@ CREATE POLICY "Admins can manage all documents"
   WITH CHECK (public.is_admin());
 
 -- Admin policies: notifications
+DROP POLICY IF EXISTS "Admins can view notifications" ON public.notifications;
 CREATE POLICY "Admins can view notifications"
   ON public.notifications FOR SELECT
   TO authenticated
   USING (public.is_admin());
 
+DROP POLICY IF EXISTS "Admins can insert notifications" ON public.notifications;
 CREATE POLICY "Admins can insert notifications"
   ON public.notifications FOR INSERT
   TO authenticated

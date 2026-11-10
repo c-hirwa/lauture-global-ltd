@@ -59,7 +59,7 @@ const PAGES: Record<string, PageMeta> = {
 };
 
 // Signed-in and transactional pages shouldn't appear in search results.
-const NOINDEX_PREFIXES = ["/login", "/reset-password", "/dashboard", "/admin", "/payment-success", "/payment-failed", "/success"];
+const NOINDEX_PREFIXES = ["/login", "/reset-password", "/dashboard", "/admin", "/payment-success", "/payment-failed"];
 
 const setMeta = (attr: "name" | "property", key: string, content: string) => {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
