@@ -28,7 +28,7 @@ const PAGES: Record<string, PageMeta> = {
   "/partners": {
     title: "Our Partners in Rwanda | Lauture Global LTD",
     description:
-      "Hotels, lodges, real estate, tour operators and community partners across Rwanda, selected to give our clients reliable, high-quality experiences.",
+      "Hotels, lodges, tour operators and real estate partners across Rwanda, Uganda and Kenya, selected to give our clients reliable, high-quality experiences.",
   },
   "/founders": {
     title: "Our Founders | Lauture Global LTD",

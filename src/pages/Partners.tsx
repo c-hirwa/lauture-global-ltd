@@ -1,34 +1,15 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ExternalLink, Building2, Hotel, Compass, Home, Briefcase, Users, ImageIcon } from "lucide-react";
+import { ArrowRight, ExternalLink, Building2, Hotel, Compass, Home, ImageIcon, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { partnerGroups } from "@/data/partners";
 
 const groupIcons: Record<string, React.ElementType> = {
-  "Preferred Hotels and Lodges (Kigali)": Hotel,
-  "Preferred Hotels and Lodges (Bugesera)": Hotel,
-  "Preferred Hotels and Lodges (Karongi / Lake Kivu)": Hotel,
-  "Preferred Hotels and Lodges (Gisenyi / Rubavu)": Hotel,
-  "Preferred Hotels and Lodges (Uganda)": Hotel,
-  "Tourism and Experience Partners": Compass,
-  "Real Estate and Relocation Partners": Home,
-  "Business and Investment Partners": Briefcase,
-  "Culture and Community Partners": Users,
+  "Hotels, Lodges & Resorts": Hotel,
+  "Tours & Safaris": Compass,
+  "Real Estate & Relocation": Home,
 };
-
-const logoGradients = [
-  "bg-gradient-to-br from-primary/80 to-secondary/80",
-  "bg-gradient-to-br from-secondary/80 to-accent/80",
-  "bg-gradient-to-br from-accent/80 to-primary/80",
-  "bg-gradient-to-br from-primary/70 to-accent/70",
-];
-
-function getInitials(name: string) {
-  const words = name.split(" ").filter(Boolean);
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-  return words.slice(0, 2).map((w) => w[0].toUpperCase()).join("");
-}
 
 const Partners = () => {
   return (
@@ -46,7 +27,7 @@ const Partners = () => {
               Our Strategic <span className="text-gradient-gold italic">Partners</span>
             </h1>
             <p className="text-primary-foreground/85 text-lg leading-relaxed">
-              Lauture Global is building a growing network of trusted hospitality, tourism, real estate, business, and community partners across Rwanda to provide our clients with reliable and high-quality services.
+              A growing network of trusted hotels, lodges, tour operators and real estate partners across Rwanda, Uganda and Kenya, selected to give our clients reliable, high-quality experiences.
             </p>
           </div>
         </section>
@@ -54,7 +35,7 @@ const Partners = () => {
         {/* GROUPS */}
         <section className="bg-background py-24 md:py-32">
           <div className="container space-y-20">
-            {partnerGroups.map((group, groupIdx) => {
+            {partnerGroups.map((group) => {
               const Icon = groupIcons[group.group] ?? Building2;
               return (
                 <div
@@ -65,18 +46,19 @@ const Partners = () => {
                     {group.group}
                   </h2>
                   <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {group.items.map((partner, idx) => (
+                    {group.items.map((partner) => (
                       <article
                         key={partner.name}
-                        className="group flex flex-col rounded-2xl overflow-hidden bg-card border border-border hover:border-accent/60 transition-all duration-500 hover:-translate-y-2 premium-shadow"
+                        className="group flex flex-col rounded-2xl overflow-hidden bg-card border border-border hover:border-accent/60 transition-colors duration-300 premium-shadow"
                       >
                         <div className="relative h-48 bg-muted overflow-hidden flex items-center justify-center">
                           {partner.image ? (
                             <img
                               src={partner.image}
                               alt={partner.name}
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                              className="w-full h-full object-cover"
                               loading="lazy"
+                              decoding="async"
                             />
                           ) : (
                             <div className="flex flex-col items-center gap-2 text-muted-foreground">
@@ -86,20 +68,16 @@ const Partners = () => {
                           )}
                         </div>
                         <div className="p-6 flex flex-col flex-1">
-                          <div className="flex items-center gap-3 mb-3">
-                            <div
-                              className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 text-primary-foreground font-heading font-bold text-base shadow-sm ${logoGradients[groupIdx % logoGradients.length]}`}
-                              aria-hidden="true"
-                            >
-                              {getInitials(partner.name)}
-                            </div>
-                            <div>
-                              <h3 className="font-heading font-semibold text-foreground leading-snug">
-                                {partner.name}
-                              </h3>
-                              <p className="text-accent text-xs font-medium">{partner.category}</p>
-                            </div>
-                          </div>
+                          <p className="text-accent text-xs font-semibold uppercase tracking-wider mb-1.5">
+                            {partner.category}
+                          </p>
+                          <h3 className="font-heading text-lg font-semibold text-foreground leading-snug mb-1.5">
+                            {partner.name}
+                          </h3>
+                          <p className="flex items-start gap-1.5 text-xs text-muted-foreground mb-4">
+                            <MapPin size={14} className="text-accent shrink-0 mt-px" aria-hidden="true" />
+                            {partner.location}
+                          </p>
                           <p className="text-muted-foreground text-sm leading-relaxed mb-5 flex-1">
                             {partner.description}
                           </p>
@@ -108,12 +86,18 @@ const Partners = () => {
                               href={partner.website}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
+                              className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
+                              aria-label={`Visit ${partner.name} website (opens in a new tab)`}
                             >
-                              Visit Website <ExternalLink size={14} />
+                              Visit website <ExternalLink size={14} aria-hidden="true" />
                             </a>
                           ) : (
-                            <span className="text-xs text-muted-foreground">Website not listed</span>
+                            <Link
+                              to="/contact"
+                              className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
+                            >
+                              Book through Lauture Global <ArrowRight size={14} aria-hidden="true" />
+                            </Link>
                           )}
                         </div>
                       </article>
@@ -132,7 +116,7 @@ const Partners = () => {
               Interested in partnering with us?
             </h2>
             <p className="text-muted-foreground mb-8 leading-relaxed">
-              Join our growing network of trusted partners across Rwanda and help us deliver exceptional experiences for our clients.
+              Join our growing network of trusted partners across East Africa and help us deliver exceptional experiences for our clients.
             </p>
             <Button variant="gold" size="lg" asChild className="px-8">
               <Link to="/contact">

@@ -1,21 +1,30 @@
+// Partner list, per "Third Partners list with descriptions V3" (updated 11.17.26).
+// Partners not in that document were removed. Keep this file in sync with the latest list.
+import kigaliMarriott from "../assets/kigali-marriott.webp";
+import fourPoints from "../assets/sheraton.webp";
+import zariaCourt from "../assets/zaria-court.webp";
+import akiraHotel from "../assets/akira-hotel.webp";
+import chateauLeMarara from "../assets/chateau-le-marara.webp";
+import araucaria from "../assets/araucaria-residence.webp";
+import bugeseraLodge from "../assets/partner-bugesera-lodge.webp";
+import nyamunyonyi from "../assets/Nyamunyonyi.webp";
+import nzizaSafaris from "../assets/partner-nziza-safaris.webp";
+import untamedSafaris from "../assets/partner-untamed-safaris.webp";
+import loveRwanda from "../assets/LoveRwanda.webp";
+import greenEstate from "../assets/greenEstate.webp";
+import funLife from "../assets/partner-funlife-properties.webp";
+import oak from "../assets/oak.webp";
+
 export interface Partner {
   name: string;
   category: string;
+  /** Town/area and country, shown on the partner card. */
+  location: string;
   description: string;
+  /** Official website or page. Omit when the partner has none; the card then offers to book through us. */
   website?: string;
   image?: string;
 }
-import kigaliMarriott from '../assets/kigali-marriott.webp'
-import akiraHotel from '../assets/akira-hotel.webp'
-import zariaCourt from '../assets/zaria-court.webp'
-import chateauLeMarara from '../assets/chateau-le-marara.webp'
-import araucaria from '../assets/araucaria-residence.webp'
-import musanto from '../assets/musanto-hotel.webp'
-import lovaRwanda from '../assets/LoveRwanda.webp'
-import greenEstate from '../assets/greenEstate.webp'
-import fourPoints from '../assets/sheraton.webp'
-import oak from '../assets/oak.webp'
-import nyamunyonyi from '../assets/Nyamunyonyi.webp'
 
 export interface PartnerGroup {
   group: string;
@@ -24,11 +33,12 @@ export interface PartnerGroup {
 
 export const partnerGroups: PartnerGroup[] = [
   {
-    group: "Preferred Hotels and Lodges (Kigali)",
+    group: "Hotels, Lodges & Resorts",
     items: [
       {
         name: "Kigali Marriott Hotel",
         category: "Hotel",
+        location: "Kigali, Rwanda",
         description:
           "A landmark 5-star hotel in the heart of Kigali offering world-class hospitality, refined dining, and premium comfort for business and leisure travelers.",
         website: "https://www.marriott.com/en-us/hotels/kglmc-kigali-marriott-hotel/overview/",
@@ -37,164 +47,128 @@ export const partnerGroups: PartnerGroup[] = [
       {
         name: "Four Points by Sheraton Kigali",
         category: "Hotel",
+        location: "Kigali, Rwanda",
         description:
           "A contemporary hotel in Kigali blending comfort and style with reliable service, modern amenities, and a welcoming atmosphere for every traveler.",
         website: "https://www.marriott.com/en-us/hotels/kglfp-four-points-kigali/overview/",
         image: fourPoints,
       },
       {
+        name: "Zaria Court Kigali, Tapestry Collection by Hilton",
+        category: "Hotel",
+        location: "Kigali, Rwanda",
+        description:
+          "A vibrant lifestyle hotel combining sport, culture, and hospitality — an energetic hub for travelers seeking a distinctly Rwandan experience.",
+        website: "https://www.zariacourt.com/",
+        image: zariaCourt,
+      },
+      {
         name: "Akira Hotel",
         category: "Hotel",
+        location: "Kigali, Rwanda",
         description:
           "A modern boutique hotel in Kigali known for its warm service, contemporary design, and convenient access to the city's business districts.",
-        website: "https://akirahotel.com/",
+        website: "https://www.akirahotel.com/",
         image: akiraHotel,
       },
       {
-        name: "Zaria Court Kigali, Tapestry Collection by Hilton",
-        category: "Hotel",
-        description:
-          "A vibrant lifestyle hotel combining sport, culture, and hospitality — an energetic hub for travelers seeking a distinctly Rwandan experience.",
-        website: "https://zariacourt.com/",
-        image: zariaCourt,
-      },
-    ],
-  },
-  {
-    group: "Preferred Hotels and Lodges (Bugesera)",
-    items: [
-      {
-        name: "Bugesera Lodge",
-        category: "Lodge",
-        description:
-          "A serene lodge retreat in Bugesera offering a peaceful escape surrounded by nature, ideal for travelers seeking relaxation and authentic Rwandan scenery.",
-      },
-    ],
-  },
-  {
-    group: "Preferred Hotels and Lodges (Karongi / Lake Kivu)",
-    items: [
-      {
         name: "Chateau Le Marara by Royal Retreat",
-        category: "Lodge",
+        category: "Lakeside Hotel",
+        location: "Kibuye, Lake Kivu, Rwanda",
         description:
           "An elegant lakeside retreat on the shores of Lake Kivu offering panoramic views, refined interiors, and a serene escape into nature.",
-        website: "https://www.marara.rw/",
+        // The previous link (marara.rw) no longer exists; awaiting the current official link.
         image: chateauLeMarara,
       },
-    ],
-  },
-  {
-    group: "Preferred Hotels and Lodges (Gisenyi / Rubavu)",
-    items: [
       {
-        name: "Araucaria Residence",
-        category: "Hospitality",
+        name: "Araucaria Residence & Musanto Hotel",
+        category: "Hotel & Residence",
+        location: "Gisenyi, Lake Kivu, Rwanda",
         description:
-          "A comfortable, well-appointed residence in Gisenyi offering a relaxed home-away-from-home base near the shores of Lake Kivu.",
-          image: araucaria,
+          "Comfortable, well-appointed accommodation in Gisenyi combining warm Rwandan hospitality with easy access to Lake Kivu's beaches, dining, and border crossings — a relaxed home-away-from-home base.",
+        website: "https://araucariaresidence.com/",
+        image: araucaria,
       },
       {
-        name: "Musanto Hotel - Gisenyi",
-        category: "Hotel",
+        name: "Bugesera Lodge",
+        category: "Eco-Lodge",
+        location: "Kanzenze, Bugesera District, Rwanda",
         description:
-          "A welcoming Gisenyi hotel combining warm Rwandan hospitality with easy access to Lake Kivu's beaches, dining, and border crossings.",
-          image: musanto,
+          "A charming eco-lodge in the peaceful Bugesera countryside, surrounded by lush gardens, lakes, marshlands and remarkable birdlife. Cozy bungalows, a family pavilion, safari tents, a restaurant and a serene atmosphere make it ideal for weekend escapes, nature lovers, birdwatchers, families and travelers seeking an authentic Rwandan experience.",
+        website: "https://www.bugeseralodge.com/",
+        image: bugeseraLodge,
       },
-    ],
-  },
-  {
-    group: "Preferred Hotels and Lodges (Uganda)",
-    items: [
       {
         name: "Nyamunyonyi Lake Resort",
-        category: "Resort",
+        category: "Lake Resort",
+        location: "Uganda",
         description:
           "A tranquil lakeside resort in Uganda offering comfortable accommodation, scenic views, and a relaxing base for cross-border exploration and leisure.",
-          image: nyamunyonyi,
+        website: "https://nyamunyonyiresort.com/",
+        image: nyamunyonyi,
       },
     ],
   },
   {
-    group: "Tourism and Experience Partners",
+    group: "Tours & Safaris",
     items: [
+      {
+        name: "Nziza Adventure Safaris",
+        category: "Tour Operator",
+        location: "Kigali, Rwanda",
+        description:
+          "A Rwanda-based tour operator showcasing the natural beauty, wildlife and landscapes of Rwanda and Uganda. Nziza specializes in gorilla and chimpanzee trekking, wildlife safaris, national park excursions and customized tours, with knowledgeable local guides and personalized experiences.",
+        website: "https://www.nzizaadventures.com/",
+        image: nzizaSafaris,
+      },
+      {
+        name: "Untamed Adventure Safaris",
+        category: "Tour Operator",
+        location: "Kigali, Rwanda",
+        description:
+          "An independent Rwanda-based tour operator delivering authentic, personalized and unforgettable travel experiences for domestic and international visitors. It specializes in Rwanda's breathtaking landscapes, remarkable wildlife, rich cultural heritage and vibrant communities through carefully crafted, competitively priced tour packages.",
+        website: "https://untamedadventuresafaris.com/",
+        image: untamedSafaris,
+      },
       {
         name: "Love Rwanda",
         category: "Tour Operator",
+        location: "Rwanda",
         description:
           "A trusted tour operator crafting immersive Rwandan experiences — from gorilla trekking to cultural discovery journeys.",
-          image: lovaRwanda,
-      },
-      {
-        name: "Nziza Adventures",
-        category: "Tour Agency",
-        description:
-          "An adventure-focused tour agency curating guided treks, safaris, and off-the-beaten-path journeys across Rwanda's landscapes.",
-      },
-      {
-        name: "INAM World",
-        category: "Travel Agency",
-        description:
-          "A full-service travel agency specializing in tailored itineraries, ticketing, and seamless travel logistics across Africa and beyond.",
+        website: "https://www.facebook.com/Love4rwanda/",
+        image: loveRwanda,
       },
     ],
   },
   {
-    group: "Real Estate and Relocation Partners",
+    group: "Real Estate & Relocation",
     items: [
       {
         name: "Green Estate Rwanda",
         category: "Real Estate",
+        location: "Rwanda",
         description:
           "A trusted real estate partner helping clients find secure, comfortable homes and investment properties across Rwanda.",
-          image: greenEstate,
+        website: "https://greenestate.rw/",
+        image: greenEstate,
       },
       {
-        name: "FunLife Properties Kenya",
-        category: "Real Estate",
+        name: "FunLife Properties",
+        category: "Real Estate & Property Services",
+        location: "Wood Avenue, Nairobi, Kenya",
         description:
-          "A regional property partner in Kenya offering cross-border real estate and investment opportunities for East Africa-bound clients.",
+          "A regional real estate partner in Nairobi providing access to property and investment opportunities in Kenya — supporting Lauture Global clients exploring relocation, accommodation, business, tourism and real estate investment across East Africa.",
+        image: funLife,
       },
       {
         name: "The Oak Residences",
         category: "Real Estate",
+        location: "Kenya",
         description:
           "A premium real estate partner in Kenya delivering elegant residential and investment properties for clients seeking quality homes in East Africa.",
-          image: oak,
-      },
-      {
-        name: "PIMAR LTD",
-        category: "Real Estate",
-        description:
-          "A professional real estate and property management firm dedicated to smooth relocations and quality housing solutions.",
-      },
-    ],
-  },
-  {
-    group: "Business and Investment Partners",
-    items: [
-      {
-        name: "Kama Heritage",
-        category: "Investment Partner",
-        description:
-          "A business and investment partner committed to connecting clients with meaningful opportunities in Rwanda's growing economy.",
-      },
-    ],
-  },
-  {
-    group: "Culture and Community Partners",
-    items: [
-      {
-        name: "Centre Culturel Ubuntu",
-        category: "Cultural Center",
-        description:
-          "A cultural hub fostering community, creativity, and connection — helping newcomers feel at home through arts, language, and shared experiences.",
-      },
-      {
-        name: "Haitiens Tout Kote",
-        category: "Community Partner",
-        description:
-          "A vibrant community partner bringing people together through cultural events, social networks, and support systems for newcomers in Rwanda.",
+        website: "https://oakgroup.co.ke/",
+        image: oak,
       },
     ],
   },

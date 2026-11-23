@@ -1,32 +1,18 @@
 import { Link } from "react-router-dom";
-import {
-  ArrowRight,
-  BedDouble,
-  Building2,
-  Compass,
-  HandHeart,
-  Landmark,
-  Plane,
-  TrendingUp,
-  Trees,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, BedDouble, Building2, Compass, Trees, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { partnerGroups, type Partner } from "@/data/partners";
 
 // Partners without a logo get a consistent, on-brand category icon instead of initials.
 const categoryIcons: Record<string, LucideIcon> = {
   Hotel: BedDouble,
-  Hospitality: BedDouble,
-  Resort: Trees,
-  Lodge: Trees,
-  "Real Estate": Building2,
-  "Investment Partner": TrendingUp,
-  "Tour Agency": Compass,
+  "Lakeside Hotel": BedDouble,
+  "Hotel & Residence": BedDouble,
+  "Eco-Lodge": Trees,
+  "Lake Resort": Trees,
   "Tour Operator": Compass,
-  "Travel Agency": Plane,
-  "Cultural Center": Landmark,
-  "Community Partner": HandHeart,
+  "Real Estate": Building2,
+  "Real Estate & Property Services": Building2,
 };
 
 const allPartners: Partner[] = partnerGroups.flatMap((g) => g.items);
@@ -74,7 +60,7 @@ const PartnersSection = () => {
             Our Strategic Partners
           </h2>
           <p className="text-muted-foreground leading-relaxed">
-            A trusted network of hospitality, tourism, real estate, business, and community partners across Rwanda — carefully selected to deliver reliable, high-quality experiences for our clients.
+            A trusted network of hotels, lodges, tour operators and real estate partners across Rwanda, Uganda and Kenya — carefully selected to deliver reliable, high-quality experiences for our clients.
           </p>
         </div>
       </div>
