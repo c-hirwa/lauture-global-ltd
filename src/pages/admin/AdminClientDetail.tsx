@@ -175,7 +175,7 @@ const AdminClientDetail = () => {
     setUploading(true);
     try {
       const ext = docFile.name.split(".").pop();
-      const path = `${client.id}/${Date.now()}.${ext}`;
+      const path = `${client.email.trim().toLowerCase()}/${Date.now()}.${ext}`;
       const { error: uploadError } = await supabase.storage
         .from(DOCUMENTS_BUCKET)
         .upload(path, docFile, { upsert: false });
