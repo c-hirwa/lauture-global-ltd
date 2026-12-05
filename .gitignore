@@ -23,8 +23,4 @@ dist-ssr
 *.sln
 *.sw?
 
-# Environment files (secrets)
-.env
-.env.*
-!.env.example
-!.env.production
+
