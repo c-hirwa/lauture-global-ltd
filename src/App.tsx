@@ -99,6 +99,7 @@ const App = () => (
         </ErrorBoundary>
         <ConsentBanner />
       </BrowserRouter>
+      <Analytics />
     </TooltipProvider>
   </QueryClientProvider>
 );
