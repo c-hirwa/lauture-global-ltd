@@ -3,7 +3,7 @@ import { supabase } from "@/lib/supabase";
 export const DOCUMENTS_BUCKET = "client-documents";
 
 /**
- * `documents.file_url` holds the storage path (e.g. "<clientId>/1730000000.pdf").
+ * `documents.file_url` holds the storage path (e.g. "<lowercase client email>/1730000000.pdf").
  * Older rows hold a full public URL; this extracts the path from those too.
  */
 export const documentPath = (fileUrl: string) => {
